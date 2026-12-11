@@ -75,7 +75,7 @@ faint page-boundary guides, so line breaks match the PDF.
 `# yaml-language-server: $schema=` modeline (works in Zed, VS Code, and any
 yaml-language-server consumer).
 
-## Personal data
+## Personalization
 
-`resume.yaml` and `Resume.pdf` are gitignored — this repo ships only the
-tool. Copy `sample.yaml` to `resume.yaml` and fill in your own content.
+This tiny Go CLI tool is mostly vibe-coded. Feel free to fork and modify it to
+your liking. Simply ask your agent to customize it to your liking.
