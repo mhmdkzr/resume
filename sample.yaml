@@ -1,0 +1,54 @@
+# Sample data for the resume generator.
+# Copy this to resume.yaml and replace with your own content.
+# Validated by editors against resume.schema.json (see field docs there).
+
+name: "Jane Doe"
+tagline: "Backend Engineer"
+
+contacts:
+  email: "jane@example.com"
+  phone: "+1 555 010 0100"
+  location: "Lisbon, Portugal"
+  github: "github.com/janedoe"
+  linkedin: "linkedin.com/in/janedoe"
+
+summary: |
+  Backend engineer focused on distributed systems and developer tooling.
+  Two–three sentences max: who you are, your strongest domains, the impact
+  you deliver.
+
+  A second paragraph is optional.
+
+experience:
+  - role: "Software Engineer"
+    company: "Acme Corp"
+    location: "Lisbon, Portugal"
+    period: "Jan 2023 – Present"
+    bullets:
+      - "Start each bullet with an action verb, keep it to one or two lines."
+      - "Quantify impact: numbers, percentages, scale, latency, revenue."
+      - "Describe outcomes, not responsibilities."
+
+  - role: "Junior Developer"
+    company: "Startup Inc"
+    period: "Jun 2020 – Dec 2022"
+    bullets:
+      - "Order bullets by importance, most impressive first."
+
+projects:
+  - name: "Project Name"
+    url: "github.com/you/project"
+    description: "One or two sentences on what it does, the interesting part of the problem, and what you built it with."
+
+skills:
+  - category: "Languages"
+    items: ["Go", "Python", "TypeScript", "SQL"]
+  - category: "Infrastructure"
+    items: ["Docker", "PostgreSQL", "Redis", "Kubernetes"]
+
+languages:
+  - "English (Native)"
+  - "Portuguese (Fluent)"
+
+awards:
+  - "Some award worth mentioning"

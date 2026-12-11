@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "resume.schema.json",
+  "title": "Resume",
+  "description": "Schema for resume.yaml — the data format consumed by the resume CLI (github.com/mhmdkzr/resume). Every section except name is optional and is omitted from the output when absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Your full name, shown as the resume header."
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Short headline shown under your name, e.g. 'Backend Engineer'."
+    },
+    "contacts": {
+      "type": "object",
+      "description": "Any key/value pairs. Keys are free-form (email, phone, location, github, linkedin, website...). Values containing an email or a domain are auto-linked; the rest render as plain text.",
+      "additionalProperties": { "type": "string" }
+    },
+    "summary": {
+      "type": "string",
+      "description": "One or two paragraphs. Separate paragraphs with a blank line."
+    },
+    "experience": {
+      "type": "array",
+      "description": "Work history, most recent first.",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "projects": {
+      "type": "array",
+      "description": "Side projects or open-source work.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "description": "Project name." },
+          "url": { "type": "string", "description": "Optional link; scheme-less domains get https:// automatically." },
+          "description": { "type": "string", "description": "One or two sentences." }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Grouped skill categories rendered as label + comma-separated items.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "items"],
+        "properties": {
+          "category": { "type": "string", "description": "e.g. 'Languages', 'Infrastructure'." },
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "description": "Degrees.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["degree"],
+        "properties": {
+          "degree": { "type": "string", "description": "e.g. 'BSc Computer Science'." },
+          "school": { "type": "string" },
+          "period": { "type": "string", "description": "Any format you like, e.g. '2017 – 2021'." },
+          "details": { "type": "string", "description": "Optional: GPA, honors, coursework." }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "description": "Human languages, e.g. 'Farsi (Native)'.",
+      "items": { "type": "string" }
+    },
+    "awards": {
+      "type": "array",
+      "description": "Awards and honors.",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "company"],
+      "properties": {
+        "role": { "type": "string", "description": "Job title." },
+        "company": { "type": "string", "description": "Company or employer name." },
+        "location": { "type": "string", "description": "Optional, shown under the heading." },
+        "period": { "type": "string", "description": "Any format you like, e.g. 'Jan 2023 – Present'." },
+        "bullets": {
+          "type": "array",
+          "description": "Achievement bullets; start with an action verb, order by importance.",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

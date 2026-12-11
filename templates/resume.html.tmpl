@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{.Resume.Name}}{{with .Resume.Tagline}} — {{.}}{{end}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+{{.CSS}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>{{.Resume.Name}}</h1>
+  {{if .Resume.Tagline}}<p class="tagline">{{.Resume.Tagline}}</p>{{end}}
+  {{if .Resume.Contacts}}
+  <p class="contacts">
+    {{- range $k, $v := .Resume.Contacts}}
+    <span class="contact">{{with $href := contactHref $v}}<a href="{{$href}}">{{prettyURL $v}}</a>{{else}}{{$v}}{{end}}</span>
+    {{- end}}
+  </p>
+  {{end}}
+</header>
+
+{{with .Resume.Summary}}
+<section>
+  <h2>Summary</h2>
+  {{range paras .}}<p>{{.}}</p>{{end}}
+</section>
+{{end}}
+
+{{if .Resume.Experience}}
+<section>
+  <h2>Experience</h2>
+  {{range .Resume.Experience}}
+  <article class="entry">
+    <div class="entry-head">
+      <h3>{{.Role}}{{with .Company}}<span class="company"> · {{.}}</span>{{end}}</h3>
+      {{if .Period}}<span class="period">{{.Period}}</span>{{end}}
+    </div>
+    {{if .Location}}<div class="meta">{{.Location}}</div>{{end}}
+    {{if .Bullets}}<ul>{{range .Bullets}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  </article>
+  {{end}}
+</section>
+{{end}}
+
+{{if .Resume.Projects}}
+<section>
+  <h2>Projects</h2>
+  {{range .Resume.Projects}}
+  <article class="entry">
+    <div class="entry-head">
+      <h3>{{.Name}}</h3>
+      {{if .URL}}{{$url := .URL}}{{with $href := contactHref $url}}<span class="period"><a href="{{$href}}">{{prettyURL $url}}</a></span>{{end}}{{end}}
+    </div>
+    {{if .Description}}<p class="desc">{{.Description}}</p>{{end}}
+  </article>
+  {{end}}
+</section>
+{{end}}
+
+{{if .Resume.Skills}}
+<section>
+  <h2>Skills</h2>
+  {{range .Resume.Skills}}
+  <div class="skill-row">
+    <span class="cat">{{.Category}}</span>
+    <span class="items">{{join .Items ", "}}</span>
+  </div>
+  {{end}}
+</section>
+{{end}}
+
+{{if .Resume.Education}}
+<section>
+  <h2>Education</h2>
+  {{range .Resume.Education}}
+  <article class="entry">
+    <div class="entry-head">
+      <h3>{{.Degree}}{{with .School}}<span class="company"> · {{.}}</span>{{end}}</h3>
+      {{if .Period}}<span class="period">{{.Period}}</span>{{end}}
+    </div>
+    {{if .Details}}<div class="meta">{{.Details}}</div>{{end}}
+  </article>
+  {{end}}
+</section>
+{{end}}
+
+{{if .Resume.Languages}}
+<section>
+  <h2>Languages</h2>
+  <p class="meta">{{join .Resume.Languages " · "}}</p>
+</section>
+{{end}}
+
+{{if .Resume.Awards}}
+<section>
+  <h2>Awards</h2>
+  <ul class="plain">{{range .Resume.Awards}}<li>{{.}}</li>{{end}}</ul>
+</section>
+{{end}}
+
+</body>
+</html>
